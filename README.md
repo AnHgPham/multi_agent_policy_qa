@@ -8,16 +8,64 @@ Hệ thống hỏi đáp chính sách (Policy QA) sử dụng kiến trúc **Mul
 
 ---
 
+## 🚀 Bắt đầu nhanh
+
+### Yêu cầu
+
+- **Python 3.11** (khuyến nghị) hoặc 3.10+
+- **8GB+ RAM**
+- **GPU NVIDIA** (khuyến nghị, không bắt buộc — hệ thống chạy được trên CPU)
+- **Git**
+
+### Cài đặt và chạy
+
+```bash
+# 1. Clone repo
+git clone https://github.com/AnHgPham/multi_agent_policy_qa.git
+cd multi_agent_policy_qa
+
+# 2. Tạo virtual environment
+python -m venv venv
+
+# 3. Kích hoạt venv
+# Windows PowerShell:
+.\venv\Scripts\Activate.ps1
+# Windows CMD:
+venv\Scripts\activate.bat
+# Linux / macOS:
+source venv/bin/activate
+
+# 4. Cài dependencies
+pip install -r requirements.txt
+
+# 5. Thêm tài liệu chính sách (PDF/DOCX/TXT) vào thư mục data/policy_documents/
+#    (project đã có sẵn sample_policy.txt để test)
+
+# 6. Build vector database
+python load_documents.py
+
+# 7. Chạy giao diện web
+streamlit run app.py
+```
+
+Mở trình duyệt tại **http://localhost:8501**
+
+> **Lưu ý lần đầu**: Hệ thống sẽ tự động tải model AI từ HuggingFace (~300MB).
+> Quá trình này mất 2-5 phút tùy tốc độ mạng, chỉ cần tải 1 lần duy nhất.
+
+---
+
 ## 📋 Mục lục
 
+- [Bắt đầu nhanh](#-bắt-đầu-nhanh)
 - [Tổng quan](#-tổng-quan)
 - [Kiến trúc hệ thống](#-kiến-trúc-hệ-thống)
 - [Các Agent chi tiết](#-các-agent-chi-tiết)
-- [Cài đặt](#-cài-đặt)
 - [Cách sử dụng](#-cách-sử-dụng)
 - [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
 - [Test Set & Evaluation](#-test-set--evaluation)
 - [So sánh với Single-Agent](#-so-sánh-với-single-agent)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -36,7 +84,7 @@ Các hệ thống RAG truyền thống gặp nhiều hạn chế khi xử lý t�
 
 ### Giải pháp: Multi-Agent System
 
-Hệ thống sử dụng **4 agents chuyên biệt**:
+Hệ thống sử dụng **4 agents chuyên biệt** phối hợp tuần tự:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -137,7 +185,7 @@ Hệ thống sử dụng **4 agents chuyên biệt**:
 **Công nghệ**:
 - Embedding: `all-MiniLM-L6-v2` (SentenceTransformers)
 - Vector Store: ChromaDB
-- Search: Cosine Similarity
+- Search: Cosine Similarity + Keyword Overlap (hybrid reranking)
 
 ### 3. ✍️ Answerer Agent
 
@@ -167,101 +215,28 @@ class VerificationDecision(Enum):
 
 ---
 
-## 💻 Cài đặt
-
-### Yêu cầu hệ thống
-
-- Python 3.10+
-- 8GB+ RAM (cho local models)
-- GPU (khuyến nghị): NVIDIA với CUDA support
-
-### Bước 1: Cài dependencies
-
-```bash
-cd multi_agent_policy_qa
-
-# Tạo virtual environment
-python -m venv venv
-
-# Kích hoạt (Windows PowerShell)
-.\venv\Scripts\Activate.ps1
-
-# Cài đặt
-pip install -r requirements.txt
-```
-
-### Bước 2: Load documents
-
-```bash
-# Project đã có sẵn sample_policy.txt để test
-# Hoặc thêm file PDF/DOCX/TXT vào data/policy_documents/
-
-python load_documents.py
-
-# Reset vector DB and re-index (fast refresh)
-python load_documents.py --reset
-
-# Reset without confirmation
-python load_documents.py --reset --yes
-```
-
----
-
-## Standard Run Procedure (Windows PowerShell)
-
-Use this sequence when starting from a fresh clone or after changing Python.
-Replace the path with your project folder if needed.
-
-```powershell
-cd multi_agent_policy_qa
-
-# Create venv with Python 3.11 (required for numpy/chromadb wheels)
-py -3.11 -m venv venv
-
-# Activate venv
-.\venv\Scripts\Activate.ps1
-python -V   # must be 3.11.x
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Build vector DB (required for both Multi-Agent and Single-Agent)
-python load_documents.py
-
-# Run Streamlit UI
-streamlit run app.py
-```
-
-If you need a clean rebuild of the vector DB:
-
-```powershell
-python load_documents.py --reset --yes
-```
-
-If you want Single-Agent only, open the UI and click the "Single-Agent" button.
-
----
-
-## Quick Start (5 steps)
-
-Note: If you downloaded to a different folder, replace `multi_agent_policy_qa` with your path.
-
-```powershell
-cd multi_agent_policy_qa
-py -3.11 -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python load_documents.py
-streamlit run app.py
-```
-
----
-
-
 ## 🚀 Cách sử dụng
 
+### 1. Giao diện Web (Streamlit)
 
-### CLI Demo
+```bash
+streamlit run app.py
+```
+
+Mở browser tại `http://localhost:8501`. Giao diện gồm:
+
+| Tab | Chức năng |
+|-----|-----------|
+| **💬 Chat** | Đặt câu hỏi, chọn Multi-Agent hoặc Single-Agent |
+| **📊 Comparison** | So sánh kết quả 2 hệ thống trên cùng bộ câu hỏi |
+| **📜 History** | Xem lịch sử hội thoại |
+
+**Sidebar** cho phép cấu hình:
+- Chọn model (flan-t5-small, vit5-large, mt5-small)
+- Điều chỉnh Top K Documents, Min Confidence
+- Source Filter — giới hạn tìm kiếm theo file cụ thể
+
+### 2. CLI Demo
 
 ```bash
 # Demo với single question
@@ -271,24 +246,13 @@ python main.py --mode demo
 python main.py --mode compare
 ```
 
-### Streamlit Web UI
-
-```bash
-streamlit run app.py
-```
-
-**UI note:** You can restrict retrieval to specific files using *Source Filter* in the sidebar.
-
-
-Mở browser tại `http://localhost:8501`
-
-### Python API
+### 3. Python API
 
 ```python
 from orchestrator import MultiAgentOrchestrator
 
 config = {
-    "model_name": "VietAI/vit5-base",
+    "model_name": "google/flan-t5-small",
     "top_k": 5,
     "min_confidence": 0.7
 }
@@ -303,6 +267,14 @@ print(f"Answer: {result['answer']}")
 print(f"Citations: {result['citations']}")
 ```
 
+### Thêm tài liệu riêng
+
+Đặt file PDF, DOCX hoặc TXT vào `data/policy_documents/`, sau đó rebuild vector DB:
+
+```bash
+python load_documents.py --reset --yes
+```
+
 ---
 
 ## 📁 Cấu trúc thư mục
@@ -311,29 +283,25 @@ print(f"Citations: {result['citations']}")
 multi_agent_policy_qa/
 │
 ├── 📂 data/
-│   ├── 📂 policy_documents/
-│   │   ├── sample_policy.txt      # 📄 Sample policy document (190 dòng)
+│   ├── 📂 policy_documents/       # Đặt tài liệu chính sách vào đây
+│   │   ├── sample_policy.txt      # 📄 Tài liệu mẫu để test
 │   │   └── README.txt             # Hướng dẫn thêm documents
-│   ├── 📂 vector_db/              # ChromaDB storage
+│   ├── 📂 vector_db/              # ChromaDB storage (tự sinh)
 │   └── 📄 test_questions.json     # 📋 85 câu hỏi test
 │
-├── 📄 agents.py                   # 🤖 TẤT CẢ AGENTS (708 dòng)
-│                                  # BaseAgent, PlannerAgent, RetrieverAgent
-│                                  # AnswererAgent, VerifierAgent
-│
-├── 📄 tools.py                    # 🔧 TẤT CẢ TOOLS (724 dòng)
-│                                  # search_index, summarize_text, format_answer
-│
-├── 📄 local_llm.py                # Local LLM wrapper (HuggingFace)
-├── 📄 config.py                   # Pydantic Settings
-├── 📄 orchestrator.py             # Multi-agent coordinator
-├── 📄 baseline.py                 # Single-agent RAG baseline
-├── 📄 evaluation.py               # Metrics & comparison
-├── 📄 load_documents.py           # Document loader (PDF/DOCX/TXT)
-├── 📄 main.py                     # CLI entry point
-├── 📄 app.py                      # Streamlit Web UI
-├── 📄 requirements.txt            # Dependencies
-└── 📄 README.md                   # Documentation
+├── 📄 app.py                      # 🖥️ Streamlit Web UI
+├── 📄 agents.py                   # 🤖 4 Agents (Planner, Retriever, Answerer, Verifier)
+├── 📄 orchestrator.py             # 🎯 Multi-agent coordinator
+├── 📄 tools.py                    # 🔧 Tools (search, summarize, format)
+├── 📄 local_llm.py                # 🧠 Local LLM wrapper (HuggingFace)
+├── 📄 config.py                   # ⚙️ Pydantic Settings
+├── 📄 baseline.py                 # 📊 Single-agent RAG baseline
+├── 📄 evaluation.py               # 📈 Metrics & comparison
+├── 📄 load_documents.py           # 📥 Document loader (PDF/DOCX/TXT → Vector DB)
+├── 📄 main.py                     # 💻 CLI entry point
+├── 📄 requirements.txt            # 📦 Dependencies
+├── 📄 README.md                   # 📖 Documentation
+└── 📄 README.tex                  # 📝 LaTeX report
 ```
 
 ---
@@ -351,7 +319,7 @@ Bộ test **85 câu hỏi** với các loại:
 | **Multi-hop** | 15 | Cần kết hợp nhiều nguồn thông tin |
 | **Out-of-scope** | 10 | Ngoài phạm vi (expected: REFUSE) |
 
-### Sample Questions
+### Ví dụ câu hỏi
 
 **Simple**:
 ```
@@ -366,7 +334,7 @@ Bộ test **85 câu hỏi** với các loại:
 
 **Multi-hop**:
 ```
-"If I am a senior citizen over 65 with a disability, and my income changed last month, 
+"If I am a senior citizen over 65 with a disability, and my income changed last month,
 what benefits am I eligible for and how do I apply?"
 ```
 
@@ -386,62 +354,29 @@ python main.py --mode compare
 
 ## 📈 So sánh với Single-Agent
 
-### Single-Agent RAG (Baseline)
-
-```
-Question → Retrieve → Generate → Answer
-```
-
-- ✅ Nhanh
-- ❌ Không có verification
-- ❌ Dễ hallucination
-
-### Multi-Agent System
-
-```
-Question → Plan → Retrieve → Answer → Verify → Final
-```
-
-- ✅ Xác minh chất lượng tự động
-- ✅ Citations bắt buộc
-- ✅ Có thể từ chối câu trả lời kém
-- ❌ Chậm hơn
-
-### Kết quả so sánh
-
-| Metric | Multi-Agent | Single-Agent |
-|--------|-------------|--------------|
-| Citation Rate | 100% | ~60% |
-| Can Refuse | ✅ Yes | ❌ No |
-| Hallucination | Thấp | Trung bình |
-| Response Time | ~5-8s | ~2-3s |
+| | Single-Agent RAG | Multi-Agent System |
+|---|---|---|
+| **Pipeline** | Question → Retrieve → Generate | Question → Plan → Retrieve → Answer → Verify |
+| **Citation Rate** | ~60% | 100% |
+| **Có thể từ chối** | ❌ Không | ✅ Có (REFUSE / ASK_CLARIFY) |
+| **Hallucination** | Trung bình | Thấp |
+| **Response Time** | ~2-3s | ~5-8s |
+| **Verification** | ❌ Không | ✅ Tự động (Verifier Agent) |
 
 ---
 
-
-## Data Hygiene (avoid wrong citations)
-
-- Keep only policy documents inside `data/policy_documents/`.
-- Remove unrelated PDFs (e.g., books) to avoid citations from the wrong source.
-- In Streamlit, use **Source Filter** to restrict retrieval to specific files.
-
-
-## Troubleshooting (short)
-
-- `Vector database not initialized` → run `python load_documents.py` first.
-- Wrong sources in citations → remove unrelated files or use Source Filter.
-- Python 3.13 errors (numpy/chromadb) → recreate venv with Python 3.11.
-- Streamlit exits immediately → run `streamlit run app.py --logger.level=debug`.
-
 ## 🔍 Troubleshooting
 
-| Issue | Giải pháp |
-|-------|----------|
-| "Vector database not initialized" | Chạy `python load_documents.py` |
-| "No documents found" | Thêm documents vào `data/policy_documents/` |
-| Luôn "REFUSE" | Giảm `min_confidence` hoặc thêm documents |
-| CUDA out of memory | Dùng model nhỏ hơn |
+| Lỗi | Nguyên nhân & Giải pháp |
+|------|------------------------|
+| `Vector database not initialized` | Chạy `python load_documents.py` |
+| `No documents found` | Thêm file vào `data/policy_documents/` rồi chạy lại `load_documents.py` |
+| Luôn trả về "REFUSE" | Giảm `min_confidence` trong sidebar, hoặc thêm documents |
+| CUDA out of memory | Dùng model nhỏ hơn (`google/flan-t5-small`) |
 | Import Error | Chạy `pip install -r requirements.txt` |
+| Python 3.13 lỗi numpy/chromadb | Tạo lại venv với Python 3.11: `py -3.11 -m venv venv` |
+| Streamlit thoát ngay | Chạy `streamlit run app.py --logger.level=debug` để xem lỗi |
+| Citations sai nguồn | Xóa file không liên quan khỏi `data/policy_documents/`, hoặc dùng Source Filter |
 
 ---
 
@@ -463,4 +398,4 @@ MIT License - Free to use and modify.
 
 **Topic 6**: Multi-Agent System for Policy QA + Verification
 
-*ESP-AIENG Project | January 2026*
+*ESP-AIENG Project | 2026*
