@@ -249,7 +249,7 @@ Note: If you downloaded to a different folder, replace `multi_agent_policy_qa` w
 ```powershell
 cd multi_agent_policy_qa
 py -3.11 -m venv venv
-.env\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python load_documents.py
 streamlit run app.py

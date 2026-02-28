@@ -3,20 +3,28 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
+dist/
+build/
 .Python
+
+# Virtual environments
 env/
 venv/
 ENV/
-.venv
+.venv/
 
 # Environment variables
 .env
 
-# Vector database
+# Vector database (generated - rebuild with load_documents.py)
 data/vector_db/
 *.chroma
 
-# Results and logs
+# Policy documents - PDFs (may be copyrighted, do NOT commit)
+data/policy_documents/*.pdf
+
+# Results and logs (generated at runtime)
 results/
 logs/
 *.log
@@ -26,13 +34,30 @@ logs/
 .idea/
 *.swp
 *.swo
+*.sublime-project
+*.sublime-workspace
+
+# Cursor IDE
+.cursor/
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
+ehthumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
 
 # Streamlit
 .streamlit/
+
+# HuggingFace model cache
+*.bin
+*.safetensors
+!requirements*.txt
+
+# Misc
+*.bak
+*.tmp
+*.temp
