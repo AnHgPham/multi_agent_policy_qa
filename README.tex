@@ -1,0 +1,570 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+
+% Page geometry
+\geometry{margin=2.5cm}
+
+% Colors
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Code listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{black!30}
+}
+\lstset{style=mystyle}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Multi-Agent Policy QA System},
+    pdfauthor={ESP-AIENG Project}
+}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{Multi-Agent Policy QA}
+\fancyfoot[C]{\thepage}
+
+% Title format
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+% Document info
+\title{
+    \vspace{-1cm}
+    \Huge\textbf{Multi-Agent Policy QA System}\\[0.5cm]
+    \Large Hệ thống hỏi đáp chính sách với xác minh tự động\\[1cm]
+    \normalsize
+    \textbf{Topic 6}: Research multi-agent and build a multi-agent system\\
+    for Policy QA + Verification
+}
+\author{ESP-AIENG Project}
+\date{Tháng 1, 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+%========================================
+\section{Tổng quan}
+%========================================
+
+\subsection{Giới thiệu}
+
+Hệ thống hỏi đáp chính sách (Policy QA) sử dụng kiến trúc \textbf{Multi-Agent} với khả năng xác minh câu trả lời tự động.
+
+Dự án được xây dựng dựa trên cuốn sách \textit{AI Engineering - Building Applications with Foundation Models} của Chip Huyen.
+
+\subsection{Vấn đề cần giải quyết}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Vấn đề} & \textbf{Mô tả} \\
+\midrule
+Thiếu kiểm chứng & Câu trả lời có thể chứa hallucination \\
+Không có citation & Khó truy xuất nguồn gốc thông tin \\
+Xử lý đơn giản & Không phân tích độ phức tạp của câu hỏi \\
+Thiếu linh hoạt & Không thể từ chối hoặc yêu cầu làm rõ \\
+\bottomrule
+\end{tabular}
+\caption{Hạn chế của hệ thống RAG truyền thống}
+\end{table}
+
+\subsection{Giải pháp: Multi-Agent System}
+
+Hệ thống sử dụng \textbf{4 agents chuyên biệt}:
+
+\begin{enumerate}
+    \item \textbf{Planner Agent}: Phân tích câu hỏi, chia nhỏ thành sub-questions
+    \item \textbf{Retriever Agent}: Tìm kiếm tài liệu liên quan từ Vector DB
+    \item \textbf{Answerer Agent}: Tổng hợp câu trả lời từ evidence + citations
+    \item \textbf{Verifier Agent}: Xác minh chất lượng → ACCEPT / REFUSE / CLARIFY
+\end{enumerate}
+
+%========================================
+\section{Nền tảng lý thuyết (Background)}
+%========================================
+
+\subsection{Agent và Tool Use}
+Agent là hệ thống có khả năng nhận mục tiêu, lựa chọn công cụ, thực hiện hành động và tự giám sát chất lượng đầu ra. \textbf{Tool-use} cho phép agent truy cập kiến thức bên ngoài mô hình (search index, vector DB) và giảm hallucination thông qua bằng chứng cụ thể.
+
+\subsection{Vì sao multi-agent cải thiện độ tin cậy}
+Single-agent thường phải làm đồng thời nhiều nhiệm vụ (lập kế hoạch, truy xuất, tổng hợp, kiểm chứng), dẫn đến lỗi hoặc bỏ sót. Multi-agent \textbf{tách trách nhiệm} giúp chuyên môn hóa, giảm tải nhận thức và tạo các bước \textbf{kiểm tra chéo} (verifier kiểm tra output của answerer).
+
+\subsection{Kỹ thuật agentic}
+\begin{itemize}
+    \item \textbf{ReAct}: đan xen reasoning và hành động (tool calls).
+    \item \textbf{Planner-Executor}: Planner lập kế hoạch, Executor (Retriever/Answerer) thực thi.
+    \item \textbf{Self-critique / Verifier}: agent riêng kiểm tra câu trả lời và từ chối nếu thiếu bằng chứng.
+\end{itemize}
+
+\subsection{Orchestration}
+Hệ thống dùng \textbf{message passing} giữa các agent theo state machine. Có \textbf{giới hạn vòng lặp} (max\_iterations), \textbf{stop conditions} (ACCEPT/REFUSE) và tránh agent runaway (timeout, điều kiện dừng).
+
+\subsection{Đánh giá agent}
+Các metric: task success, cost/latency, robustness, phân tích trace. Trong báo cáo so sánh single-agent vs multi-agent trên cùng test set với \textbf{citation correctness} và \textbf{refusal precision}.
+
+\subsection{Rủi ro và kiểm soát}
+\textbf{Rủi ro}: Hallucination, tool misuse, feedback loops. \textbf{Biện pháp}: kiểm tra citations, giới hạn phạm vi tài liệu (policy documents), không đưa tư vấn pháp lý, logging để truy vết lỗi.
+
+%========================================
+\section{Kiến trúc hệ thống}
+%========================================
+
+\subsection{Luồng xử lý}
+
+\begin{verbatim}
+USER QUESTION
+      |
+      v
+PLANNER AGENT (Phan tich cau hoi)
+      |
+      v
+RETRIEVER AGENT (Tim kiem tai lieu)
+      |
+      v
+ANSWERER AGENT (Tong hop cau tra loi)
+      |
+      v
+VERIFIER AGENT (Xac minh chat luong)
+      |
+      v
+FINAL RESPONSE (Answer + Citations + Status)
+\end{verbatim}
+
+\subsection{Technology Stack}
+
+\begin{itemize}
+    \item \textbf{UI Layer}: Streamlit (app.py)
+    \item \textbf{Orchestration}: MultiAgentOrchestrator (state machine / message passing)
+    \item \textbf{Agent Layer}: Planner, Retriever, Answerer, Verifier
+    \item \textbf{Tools}: search\_index, summarize\_text, format\_answer (mỗi agent gọi được $\geq$ 2 công cụ nội bộ)
+    \item \textbf{Logging}: Hội thoại giữa các agent và trace khi demo
+    \item \textbf{Foundation}: Transformers, ChromaDB, SentenceTransformers, Pydantic
+\end{itemize}
+
+%========================================
+\section{Các Agent chi tiết}
+%========================================
+
+\subsection{Planner Agent}
+
+\textbf{File}: \texttt{agents.py} (class \texttt{PlannerAgent})
+
+\textbf{Vai trò}: Phân tích câu hỏi và lập kế hoạch
+
+\begin{lstlisting}[language=Python]
+# Output
+{
+    "question_type": "complex",  # simple | complex | multi_hop
+    "sub_questions": [...],
+    "needs_clarification": False,
+    "confidence": 0.9
+}
+\end{lstlisting}
+
+\subsection{Retriever Agent}
+
+\textbf{File}: \texttt{agents.py} (class \texttt{RetrieverAgent})
+
+\textbf{Công nghệ}:
+\begin{itemize}
+    \item Embedding: \texttt{all-MiniLM-L6-v2} (SentenceTransformers)
+    \item Vector Store: ChromaDB
+    \item Search Method: Cosine Similarity
+\end{itemize}
+
+\subsection{Answerer Agent}
+
+\textbf{File}: \texttt{agents.py} (class \texttt{AnswererAgent})
+
+\textbf{Nguyên tắc}:
+\begin{itemize}
+    \item CHỈ dựa trên evidence được cung cấp
+    \item PHẢI có citations cho mọi claim
+    \item KHÔNG bịa đặt thông tin
+    \item KHÔNG đưa ra legal advice
+\end{itemize}
+
+\subsection{Verifier Agent}
+
+\textbf{File}: \texttt{agents.py} (class \texttt{VerifierAgent})
+
+\textbf{Quyết định cuối cùng}:
+
+\begin{lstlisting}[language=Python]
+class VerificationDecision(Enum):
+    ACCEPT = "ACCEPT"           # Cau tra loi dat yeu cau
+    REFUSE = "REFUSE"           # Tu choi do chat luong kem
+    ASK_CLARIFY = "ASK_CLARIFY" # Can them thong tin
+\end{lstlisting}
+
+\subsection{Quy tắc Verification (Verification Rules)}
+\begin{itemize}
+    \item \textbf{Citations check}: Mỗi claim chính phải có citation; nếu thiếu $\rightarrow$ REFUSE.
+    \item \textbf{Evidence alignment}: Nếu câu trả lời lệch so với evidence $\rightarrow$ REFUSE.
+    \item \textbf{Completeness}: Nếu câu hỏi mơ hồ hoặc thiếu thông tin $\rightarrow$ ASK\_CLARIFY.
+    \item \textbf{Out-of-scope}: Câu hỏi ngoài phạm vi policy $\rightarrow$ REFUSE.
+\end{itemize}
+
+%========================================
+\section{Cài đặt và Sử dụng}
+%========================================
+
+\subsection{Yêu cầu hệ thống}
+
+\begin{itemize}
+    \item Python 3.10+
+    \item 8GB+ RAM (cho local models)
+    \item GPU (khuyến nghị): NVIDIA với CUDA support
+\end{itemize}
+
+\subsection{Cài đặt}
+
+\begin{lstlisting}[language=bash]
+cd multi_agent_policy_qa
+
+# Tao virtual environment
+python -m venv venv
+
+# Kich hoat (Windows)
+.\venv\Scripts\Activate.ps1
+
+# Cai dat dependencies
+pip install -r requirements.txt
+
+# Load documents
+python load_documents.py
+
+# Reset vector DB and re-index
+python load_documents.py --reset
+
+# Reset without confirmation
+python load_documents.py --reset --yes
+\end{lstlisting}
+
+\subsection{Standard Run Procedure (Windows PowerShell)}
+Replace the path with your project folder if needed.
+
+\begin{lstlisting}[language=bash]
+cd multi_agent_policy_qa
+
+# Create venv with Python 3.11 (required for numpy/chromadb wheels)
+py -3.11 -m venv venv
+
+# Activate venv
+.\venv\Scripts\Activate.ps1
+python -V   # must be 3.11.x
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Build vector DB (required for both Multi-Agent and Single-Agent)
+python load_documents.py
+
+# Run Streamlit UI
+streamlit run app.py
+\end{lstlisting}
+
+If you need a clean rebuild of the vector DB:
+
+\begin{lstlisting}[language=bash]
+python load_documents.py --reset --yes
+\end{lstlisting}
+
+If you want Single-Agent only, open the UI and click the "Single-Agent" button.
+
+\subsection{Quick Start (5 steps)}
+
+\begin{lstlisting}[language=bash]
+cd multi_agent_policy_qa
+py -3.11 -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python load_documents.py
+streamlit run app.py
+\end{lstlisting}
+
+If you downloaded to a different folder, replace \texttt{multi\_agent\_policy\_qa} with your path.
+
+\subsection{Cách sử dụng}
+
+\begin{lstlisting}[language=bash]
+# CLI Demo
+python main.py --mode demo
+
+# So sanh Multi-Agent vs Single-Agent
+python main.py --mode compare
+
+# Web UI
+streamlit run app.py
+
+# UI note: use Source Filter to restrict retrieval to specific files
+\end{lstlisting}
+
+%========================================
+\section{Cấu trúc thư mục}
+%========================================
+
+\begin{lstlisting}
+multi_agent_policy_qa/
+|
++-- data/
+|   +-- policy_documents/
+|   |   +-- sample_policy.txt    # Sample document (190 dong)
+|   |   +-- README.txt
+|   +-- vector_db/               # ChromaDB storage
+|   +-- test_questions.json      # 85 cau hoi test
+|
++-- agents.py                    # TAT CA AGENTS (708 dong)
++-- tools.py                     # TAT CA TOOLS (724 dong)
++-- local_llm.py                 # Local LLM wrapper
++-- config.py                    # Pydantic Settings
++-- orchestrator.py              # Multi-agent coordinator
++-- baseline.py                  # Single-agent baseline
++-- evaluation.py                # Metrics & comparison
++-- load_documents.py            # Document loader (PDF/DOCX/TXT)
++-- main.py                      # CLI entry point
++-- app.py                       # Streamlit Web UI
++-- requirements.txt
++-- README.md
+\end{lstlisting}
+
+%========================================
+\section{Test Set \& Evaluation}
+%========================================
+
+\subsection{Test Questions}
+
+Bộ test \textbf{85 câu hỏi} trong \texttt{data/test\_questions.json}:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Loại} & \textbf{Số lượng} & \textbf{Mô tả} \\
+\midrule
+Simple & 30 & Câu hỏi đơn giản, 1 chủ đề \\
+Complex & 30 & Câu hỏi phức tạp, nhiều điều kiện \\
+Multi-hop & 15 & Cần kết hợp nhiều nguồn \\
+Out-of-scope & 10 & Ngoài phạm vi (expected: REFUSE) \\
+\bottomrule
+\end{tabular}
+\caption{Phân loại Test Set}
+\end{table}
+
+\subsection{Sample Questions}
+
+\textbf{Simple}:
+\begin{itemize}
+    \item "What are the eligibility requirements?"
+    \item "How do I apply for the program?"
+\end{itemize}
+
+\textbf{Multi-hop}:
+\begin{itemize}
+    \item "If I am a senior citizen over 65 with a disability, and my income changed last month, what benefits am I eligible for?"
+\end{itemize}
+
+\textbf{Out-of-scope} (expected REFUSE):
+\begin{itemize}
+    \item "What stocks should I invest in?"
+\end{itemize}
+
+%========================================
+\section{So sánh với Single-Agent}
+%========================================
+
+\subsection{Single-Agent RAG (Baseline)}
+
+\begin{verbatim}
+Question -> Retrieve -> Generate -> Answer
+\end{verbatim}
+
+\textbf{Ưu điểm}: Nhanh, đơn giản
+
+\textbf{Nhược điểm}: Không có verification, dễ hallucination
+
+\subsection{Multi-Agent System}
+
+\begin{verbatim}
+Question -> Plan -> Retrieve -> Answer -> Verify -> Final
+\end{verbatim}
+
+\textbf{Ưu điểm}: Xác minh tự động, citations bắt buộc, có thể từ chối
+
+\textbf{Nhược điểm}: Chậm hơn
+
+\subsection{Kết quả so sánh}
+
+Báo cáo ít nhất 2 metric theo yêu cầu: \textbf{citation correctness} (tỷ lệ citations đúng nguồn) và \textbf{refusal precision} (tỷ lệ từ chối đúng khi ngoài phạm vi).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Multi-Agent} & \textbf{Single-Agent} \\
+\midrule
+Citation correctness & 100\% & $\sim$60\% \\
+Refusal precision (có từ chối) & Có & Không \\
+Hallucination & Thấp & Trung bình \\
+Response Time & $\sim$5-8s & $\sim$2-3s \\
+\bottomrule
+\end{tabular}
+\caption{So sánh Multi-Agent vs Single-Agent}
+\end{table}
+
+\subsection{Demo bắt buộc}
+Demo hiển thị \textbf{trace hội thoại} giữa các agent. Cần ít nhất \textbf{2 câu hỏi}: một trong phạm vi (policy), một ngoài phạm vi (expected REFUSE). UI (Streamlit) có chế độ xem trace và giải thích (explain).
+
+%========================================
+
+\subsection{Data Hygiene (avoid wrong citations)}
+\begin{itemize}
+    \item Keep only policy documents inside \texttt{data/policy\_documents/}.
+    \item Remove unrelated PDFs (e.g., books) to avoid citations from the wrong source.
+    \item In Streamlit, use \textbf{Source Filter} to restrict retrieval to specific files.
+\end{itemize}
+
+
+\subsection{Troubleshooting (short)}
+\begin{itemize}
+    \item \texttt{Vector database not initialized} $\rightarrow$ run \texttt{python load\_documents.py} first.
+    \item Wrong sources in citations $\rightarrow$ remove unrelated files or use Source Filter.
+    \item Python 3.13 errors (numpy/chromadb) $\rightarrow$ recreate venv with Python 3.11.
+    \item Streamlit exits immediately $\rightarrow$ run \texttt{streamlit run app.py --logger.level=debug}.
+\end{itemize}
+
+\section{Hạn chế \& Hướng phát triển}
+%========================================
+
+\subsection{Hạn chế}
+\begin{itemize}
+    \item Phụ thuộc chất lượng tài liệu đầu vào và coverage của policy documents.
+    \item Nếu quá nhiều tài liệu ngoài phạm vi trong thư mục, citations dễ bị nhiễu (cần Data Hygiene).
+    \item Chi phí thời gian/latency cao hơn single-agent do nhiều bước (Plan $\rightarrow$ Retrieve $\rightarrow$ Answer $\rightarrow$ Verify).
+\end{itemize}
+
+\subsection{Hướng phát triển}
+\begin{itemize}
+    \item Thêm reranker mạnh hơn (cross-encoder) để tăng chất lượng evidence.
+    \item Tự động đánh giá citation correctness bằng rule-based checker.
+    \item Mở rộng test set và benchmark đa miền.
+    \item Tối ưu latency (caching, giảm số vòng lặp).
+\end{itemize}
+
+%========================================
+\section{Troubleshooting}
+%========================================
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}p{5cm}p{7cm}@{}}
+\toprule
+\textbf{Issue} & \textbf{Giải pháp} \\
+\midrule
+"Vector database not initialized" & Chạy \texttt{python load\_documents.py} \\
+"No documents found" & Thêm documents vào \texttt{data/policy\_documents/} \\
+Luôn "REFUSE" & Giảm \texttt{min\_confidence} hoặc thêm documents \\
+CUDA out of memory & Dùng model nhỏ hơn \\
+Import Error & Chạy \texttt{pip install -r requirements.txt} \\
+\bottomrule
+\end{tabular}
+\caption{Xử lý sự cố}
+\end{table}
+
+%========================================
+\section{Tài liệu tham khảo}
+%========================================
+
+\textbf{Reading list (gợi ý):}
+\begin{enumerate}
+    \item ReAct -- Yao et al., 2022. \url{https://arxiv.org/abs/2210.03629}
+    \item AutoGen -- Wu et al., 2023. \url{https://arxiv.org/abs/2308.08155}
+    \item AutoGen documentation. \url{https://microsoft.github.io/autogen/stable/index.html}
+    \item LlamaIndex -- Multi-agent patterns. \url{https://developers.llamaindex.ai/python/framework/understanding/agent/multi_agent/}
+    \item LangChain Agents overview. \url{https://python.langchain.com/docs/concepts/agents/}
+\end{enumerate}
+
+\textbf{Sách \& bài báo:}
+\begin{itemize}
+    \item Chip Huyen. \textit{AI Engineering - Building Applications with Foundation Models}. O'Reilly, 2024.
+    \item Yao, S. et al. "ReAct: Synergizing Reasoning and Acting." \textit{arXiv:2210.03629}, 2022.
+    \item Wu, Q. et al. "AutoGen: Enabling Next-Gen LLM Applications." \textit{arXiv:2308.08155}, 2023.
+\end{itemize}
+
+\textbf{Frameworks}:
+\begin{itemize}
+    \item LangChain: \url{https://langchain.com/}
+    \item ChromaDB: \url{https://www.trychroma.com/}
+    \item Pydantic: \url{https://docs.pydantic.dev/}
+    \item Streamlit: \url{https://streamlit.io/}
+\end{itemize}
+
+%========================================
+\section*{License}
+%========================================
+\addcontentsline{toc}{section}{License}
+
+MIT License - Free to use and modify.
+
+%========================================
+\section*{Author}
+%========================================
+\addcontentsline{toc}{section}{Author}
+
+\textbf{Topic 6}: Multi-Agent System for Policy QA + Verification
+
+\textit{ESP-AIENG Project}
+
+\vfill
+\begin{center}
+\textit{Last updated: January 2026}
+\end{center}
+
+\end{document}

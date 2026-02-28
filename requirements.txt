@@ -1,0 +1,51 @@
+# Multi-Agent Policy QA + Verification System
+# Python 3.10+
+
+# ============================================
+# Deep Learning Core (Local Models)
+# ============================================
+torch>=2.0.0
+transformers>=4.35.0
+accelerate>=0.24.0
+bitsandbytes>=0.41.0  # For 8-bit quantization (optional)
+huggingface-hub>=0.20.0
+sentencepiece>=0.1.99
+safetensors>=0.4.0
+
+# Embedding & Vector Store
+sentence-transformers>=2.2.0
+chromadb>=0.4.0
+
+# LangChain (without OpenAI)
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-huggingface>=0.0.3
+
+# Pydantic for validation (required)
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# UI and visualization
+streamlit>=1.28.0
+plotly>=5.17.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+pypdf>=3.17.0
+python-docx>=1.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+colorama>=0.4.6
+httpx>=0.24.0
+
+# Evaluation
+scikit-learn>=1.3.0
+rouge-score>=0.1.2
+
+# Type checking (optional, for development)
+# mypy>=1.0.0
+# types-requests

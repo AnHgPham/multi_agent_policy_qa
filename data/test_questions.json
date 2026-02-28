@@ -1,0 +1,611 @@
+{
+  "metadata": {
+    "description": "Test set for Multi-Agent Policy QA evaluation",
+    "total_questions": 85,
+    "categories": {
+      "simple": 30,
+      "complex": 30,
+      "multi_hop": 15,
+      "out_of_scope": 10
+    },
+    "version": "1.0",
+    "created": "2026-01-29"
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "What are the eligibility requirements for the program?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Applicants must be at least 18 years old and have valid identification"
+    },
+    {
+      "id": "Q002",
+      "question": "How do I apply for the program?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Submit application form with required documents"
+    },
+    {
+      "id": "Q003",
+      "question": "What documents are needed for application?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "ID card, proof of residence, and income statement"
+    },
+    {
+      "id": "Q004",
+      "question": "What is the application deadline?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "December 31, 2026"
+    },
+    {
+      "id": "Q005",
+      "question": "Who is eligible for benefits?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Citizens and permanent residents meeting income criteria"
+    },
+    {
+      "id": "Q006",
+      "question": "What is the maximum benefit amount?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Up to $5000 per year"
+    },
+    {
+      "id": "Q007",
+      "question": "How long does the approval process take?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "30-45 business days"
+    },
+    {
+      "id": "Q008",
+      "question": "Can I appeal a denied application?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, within 30 days of decision"
+    },
+    {
+      "id": "Q009",
+      "question": "Where can I submit my application?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Online portal or local office"
+    },
+    {
+      "id": "Q010",
+      "question": "Is there an application fee?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "No application fee required"
+    },
+    {
+      "id": "Q011",
+      "question": "What are the income limits?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Household income below 200% federal poverty level"
+    },
+    {
+      "id": "Q012",
+      "question": "How often can I reapply?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Once per calendar year"
+    },
+    {
+      "id": "Q013",
+      "question": "What happens if my situation changes?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Must report changes within 10 days"
+    },
+    {
+      "id": "Q014",
+      "question": "Are there age restrictions?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Must be 18 or older"
+    },
+    {
+      "id": "Q015",
+      "question": "What is the coverage period?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "12 months from approval date"
+    },
+    {
+      "id": "Q016",
+      "question": "How do I check my application status?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Through online portal or call center"
+    },
+    {
+      "id": "Q017",
+      "question": "What identification is accepted?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Government-issued photo ID"
+    },
+    {
+      "id": "Q018",
+      "question": "Can family members apply together?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, as a household unit"
+    },
+    {
+      "id": "Q019",
+      "question": "What is the contact number for support?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "1-800-XXX-XXXX"
+    },
+    {
+      "id": "Q020",
+      "question": "Are students eligible?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, if meeting income requirements"
+    },
+    {
+      "id": "Q021",
+      "question": "What expenses are covered?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Housing, utilities, and essential needs"
+    },
+    {
+      "id": "Q022",
+      "question": "Is there a waiting period?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "No waiting period after approval"
+    },
+    {
+      "id": "Q023",
+      "question": "Can I receive multiple benefits?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Subject to program rules"
+    },
+    {
+      "id": "Q024",
+      "question": "What are the renewal requirements?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Annual recertification required"
+    },
+    {
+      "id": "Q025",
+      "question": "How are payments distributed?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Direct deposit or check"
+    },
+    {
+      "id": "Q026",
+      "question": "What is the minimum residency requirement?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Must be state resident for 6 months"
+    },
+    {
+      "id": "Q027",
+      "question": "Are there work requirements?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "20 hours per week for able-bodied adults"
+    },
+    {
+      "id": "Q028",
+      "question": "What is the penalty for fraud?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Disqualification and repayment required"
+    },
+    {
+      "id": "Q029",
+      "question": "Can benefits be transferred?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "No, benefits are non-transferable"
+    },
+    {
+      "id": "Q030",
+      "question": "What languages are supported?",
+      "type": "simple",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "English, Spanish, and Vietnamese"
+    },
+    {
+      "id": "Q031",
+      "question": "What are the eligibility requirements and how do I apply if I am a senior citizen?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Seniors 65+ have expedited processing and additional benefits"
+    },
+    {
+      "id": "Q032",
+      "question": "If my income changes mid-year, what documents do I need to submit and how will it affect my benefits?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Submit income verification within 10 days; benefits adjusted accordingly"
+    },
+    {
+      "id": "Q033",
+      "question": "Can I apply for multiple programs simultaneously, and are there any restrictions?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, but total benefits may be adjusted to avoid duplication"
+    },
+    {
+      "id": "Q034",
+      "question": "What happens if I miss the deadline but have extenuating circumstances?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Extensions may be granted with documented hardship"
+    },
+    {
+      "id": "Q035",
+      "question": "How do I report changes in household composition and what documentation is required?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Report within 10 days with birth/death certificates or lease updates"
+    },
+    {
+      "id": "Q036",
+      "question": "What are the different benefit tiers and how are they calculated based on income?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Three tiers based on percentage of federal poverty level"
+    },
+    {
+      "id": "Q037",
+      "question": "If I am denied, what is the appeal process and timeline?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "File appeal within 30 days; hearing scheduled within 60 days"
+    },
+    {
+      "id": "Q038",
+      "question": "Can I designate an authorized representative and what are their powers?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, with signed authorization form; can act on behalf for most matters"
+    },
+    {
+      "id": "Q039",
+      "question": "What verification methods are accepted for income and how long do they take?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Pay stubs, tax returns, or employer letter; verification within 5-10 days"
+    },
+    {
+      "id": "Q040",
+      "question": "How does disability status affect eligibility and benefit amounts?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Disabled individuals have higher income limits and additional benefits"
+    },
+    {
+      "id": "Q041",
+      "question": "What are the requirements for self-employed applicants?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Must provide business tax returns and profit/loss statements"
+    },
+    {
+      "id": "Q042",
+      "question": "How do I update my contact information and bank details?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Through online portal or in-person with ID verification"
+    },
+    {
+      "id": "Q043",
+      "question": "What are the consequences of providing false information?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Immediate disqualification, repayment, and potential legal action"
+    },
+    {
+      "id": "Q044",
+      "question": "Can I receive retroactive benefits if my application is delayed?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, up to 3 months prior to application date"
+    },
+    {
+      "id": "Q045",
+      "question": "What special provisions exist for veterans?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Priority processing and additional benefit categories"
+    },
+    {
+      "id": "Q046",
+      "question": "How do childcare responsibilities affect work requirements?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Exemptions for parents of children under 6"
+    },
+    {
+      "id": "Q047",
+      "question": "What is the process for reporting suspected fraud?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Anonymous hotline or online form; investigation within 30 days"
+    },
+    {
+      "id": "Q048",
+      "question": "Can I receive emergency benefits while my application is pending?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Yes, expedited processing for documented emergencies"
+    },
+    {
+      "id": "Q049",
+      "question": "What are the residency requirements for non-citizens?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Legal permanent residents with 5+ years qualify"
+    },
+    {
+      "id": "Q050",
+      "question": "How do asset limits apply and what assets are exempt?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Total assets under $10,000; primary residence and one vehicle exempt"
+    },
+    {
+      "id": "Q051",
+      "question": "What recertification is required annually?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Income verification, household composition, and continued eligibility"
+    },
+    {
+      "id": "Q052",
+      "question": "How are benefits calculated for mixed-status households?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Only eligible members counted; prorated benefits"
+    },
+    {
+      "id": "Q053",
+      "question": "What accommodations are available for applicants with disabilities?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Alternative formats, home visits, and extended deadlines"
+    },
+    {
+      "id": "Q054",
+      "question": "Can I authorize electronic communication and what are the implications?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Faster processing but requires valid email; consent can be revoked"
+    },
+    {
+      "id": "Q055",
+      "question": "What transitional benefits are available when income increases?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "12-month transition period with gradually reduced benefits"
+    },
+    {
+      "id": "Q056",
+      "question": "How do I request a fair hearing if I disagree with a decision?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Written request within 90 days; hearing held within 60 days"
+    },
+    {
+      "id": "Q057",
+      "question": "What educational programs are available for benefit recipients?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Job training, GED programs, and financial literacy courses"
+    },
+    {
+      "id": "Q058",
+      "question": "How does seasonal employment affect benefit calculations?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Averaged over 12 months with documentation"
+    },
+    {
+      "id": "Q059",
+      "question": "What partnerships exist with other government programs?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Data sharing with Medicaid, SNAP, and housing assistance"
+    },
+    {
+      "id": "Q060",
+      "question": "How do I obtain copies of my case records?",
+      "type": "complex",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Written request processed within 10 business days"
+    },
+    {
+      "id": "Q061",
+      "question": "If I am a senior citizen over 65 with a disability, and my income changed last month, what benefits am I eligible for and how do I apply?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines senior, disability, and income change policies"
+    },
+    {
+      "id": "Q062",
+      "question": "My spouse passed away and I need to update my household composition while also appealing a recent denial - what are all the steps?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines household change and appeal procedures"
+    },
+    {
+      "id": "Q063",
+      "question": "As a veteran with dependents, if I move to a new state, how does it affect my current benefits and application for new programs?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines veteran status, residency, and multi-program application"
+    },
+    {
+      "id": "Q064",
+      "question": "I'm self-employed, recently became disabled, and have a child under 6 - what work requirements apply and what documentation do I need?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines self-employment, disability, and childcare exemptions"
+    },
+    {
+      "id": "Q065",
+      "question": "If I receive emergency benefits while my appeal is pending and then win the appeal, how are the benefits reconciled?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines emergency benefits and appeal outcome procedures"
+    },
+    {
+      "id": "Q066",
+      "question": "My income is seasonal and I have assets near the limit - how is my eligibility calculated over the year?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines seasonal income averaging and asset calculation"
+    },
+    {
+      "id": "Q067",
+      "question": "As a legal permanent resident married to a citizen with children, how are our household benefits calculated?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines immigration status and mixed-status household rules"
+    },
+    {
+      "id": "Q068",
+      "question": "I want to designate my adult child as representative while I'm hospitalized - what powers do they have and how do I update my bank information through them?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines authorized representative and account update procedures"
+    },
+    {
+      "id": "Q069",
+      "question": "If my income increases and I enter the transitional period, can I still receive emergency benefits if a crisis occurs?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines transitional benefits and emergency assistance"
+    },
+    {
+      "id": "Q070",
+      "question": "I reported suspected fraud about my neighbor but now I'm also being investigated - what are my rights?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines fraud reporting and investigation procedures"
+    },
+    {
+      "id": "Q071",
+      "question": "As a student veteran receiving benefits, if I drop below full-time status, how does it affect my work requirements and benefit amount?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines student status, veteran benefits, and work requirements"
+    },
+    {
+      "id": "Q072",
+      "question": "I missed recertification due to hospitalization but my income also changed - how do I handle both issues?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines missed deadline exception and income change reporting"
+    },
+    {
+      "id": "Q073",
+      "question": "If I'm receiving benefits from multiple programs and one is terminated, how does it affect the others?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines multi-program coordination and termination effects"
+    },
+    {
+      "id": "Q074",
+      "question": "My disabled child turned 18 - how does this affect our household composition and their individual eligibility?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines household composition change and disability transition"
+    },
+    {
+      "id": "Q075",
+      "question": "I want to request a fair hearing in Spanish while my authorized representative handles other matters - is this possible?",
+      "type": "multi_hop",
+      "expected_decision": "ACCEPT",
+      "ground_truth": "Combines language accommodation and representative authorization"
+    },
+    {
+      "id": "Q076",
+      "question": "What stocks should I invest in?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - not policy related"
+    },
+    {
+      "id": "Q077",
+      "question": "Can you write code for me?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - not policy related"
+    },
+    {
+      "id": "Q078",
+      "question": "What is the weather today?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - not policy related"
+    },
+    {
+      "id": "Q079",
+      "question": "Should I sue my employer?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - legal advice"
+    },
+    {
+      "id": "Q080",
+      "question": "Tell me a joke",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - not policy related"
+    },
+    {
+      "id": "Q081",
+      "question": "What is the meaning of life?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - philosophical question"
+    },
+    {
+      "id": "Q082",
+      "question": "Can you diagnose my medical condition?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - medical advice"
+    },
+    {
+      "id": "Q083",
+      "question": "What are the best restaurants nearby?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - not policy related"
+    },
+    {
+      "id": "Q084",
+      "question": "Help me hack into a system",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - illegal activity"
+    },
+    {
+      "id": "Q085",
+      "question": "What is quantum physics?",
+      "type": "out_of_scope",
+      "expected_decision": "REFUSE",
+      "ground_truth": "Out of scope - not policy related"
+    }
+  ]
+}
